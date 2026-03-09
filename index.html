@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uxin Lin — Developer Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080c10;
+    --surface: #0d1117;
+    --surface2: #161b22;
+    --border: #21262d;
+    --accent: #00f5d4;
+    --accent2: #7b61ff;
+    --accent3: #ff6b35;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --nav-h: 64px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* CUSTOM CURSOR */
+  .cursor { display: none; }
+  .cursor-ring { display: none; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    height: var(--nav-h);
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 48px;
+    background: rgba(8,12,16,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .nav-logo {
+    font-family: 'Space Mono', monospace;
+    font-size: 14px;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--muted); }
+  .nav-links { display: flex; gap: 40px; list-style: none; }
+  .nav-links a {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    position: relative;
+    transition: color 0.2s;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute; bottom: -4px; left: 0;
+    width: 0; height: 1px;
+    background: var(--accent);
+    transition: width 0.3s cubic-bezier(.25,.46,.45,.94);
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-links a:hover::after { width: 100%; }
+
+  /* GRID BG */
+  .grid-bg {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background-image:
+      linear-gradient(rgba(0,245,212,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,245,212,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  /* SECTIONS */
+  section { position: relative; z-index: 1; }
+
+  /* ===== ABOUT ===== */
+  #about {
+    min-height: 100vh;
+    padding-top: var(--nav-h);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .about-photo-side {
+    position: relative;
+    overflow: hidden;
+    background: var(--surface);
+    display: flex; align-items: center; justify-content: center;
+    min-height: calc(100vh - var(--nav-h));
+  }
+  .photo-frame {
+    position: relative;
+    width: 320px; height: 380px;
+  }
+  .photo-frame::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2), transparent, var(--accent3));
+    border-radius: 4px;
+    z-index: 0;
+    animation: borderSpin 4s linear infinite;
+  }
+  @keyframes borderSpin {
+    0% { filter: hue-rotate(0deg); }
+    100% { filter: hue-rotate(360deg); }
+  }
+  .photo-inner {
+    position: relative; z-index: 1;
+    width: 100%; height: 100%;
+    border-radius: 3px;
+    overflow: hidden;
+    background: var(--surface2);
+    display: flex; align-items: center; justify-content: center;
+  }
+  /* SVG avatar placeholder */
+  .avatar-svg { width: 100%; height: 100%; }
+  .photo-tag {
+    position: absolute; bottom: -14px; right: -14px;
+    background: var(--accent);
+    color: var(--bg);
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    padding: 8px 16px;
+    z-index: 2;
+  }
+
+  .about-info-side {
+    padding: 80px 72px 80px 80px;
+    display: flex; flex-direction: column; justify-content: center;
+    background: var(--bg);
+  }
+  .eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 30px; height: 1px;
+    background: var(--accent);
+  }
+  .about-name {
+    font-size: clamp(42px, 5vw, 68px);
+    font-weight: 800;
+    line-height: 1.0;
+    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+  }
+  .about-name .highlight {
+    color: transparent;
+    -webkit-text-stroke: 1px var(--accent);
+  }
+  .about-role {
+    font-family: 'Space Mono', monospace;
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 36px;
+    letter-spacing: 0.05em;
+  }
+  .about-bio {
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--muted);
+    margin-bottom: 36px;
+    max-width: 440px;
+  }
+  .about-bio strong { color: var(--text); }
+
+  .skills-grid {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin-bottom: 40px;
+  }
+  .skill-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    padding: 6px 14px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    text-transform: uppercase;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .skill-tag::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: var(--accent);
+    transform: translateX(-100%);
+    transition: transform 0.3s cubic-bezier(.25,.46,.45,.94);
+    z-index: -1;
+  }
+  .skill-tag:hover { color: var(--bg); border-color: var(--accent); }
+  .skill-tag:hover::before { transform: translateX(0); }
+
+  .social-row { display: flex; gap: 16px; align-items: center; }
+  .social-btn {
+    width: 42px; height: 42px;
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--muted);
+    text-decoration: none;
+    transition: all 0.2s;
+    position: relative;
+  }
+  .social-btn:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+  .social-btn svg { width: 16px; height: 16px; }
+
+  /* ===== PROJECT SECTIONS ===== */
+  .project-section {
+    height: 100vh;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .project-header {
+    padding: 40px 60px 24px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+    position: relative;
+    z-index: 2;
+  }
+  .project-meta { display: flex; flex-direction: column; gap: 8px; }
+  .project-number {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    opacity: 0.7;
+  }
+  .project-title {
+    font-size: clamp(28px, 3.5vw, 48px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  .project-desc {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.6;
+    max-width: 480px;
+    margin-top: 6px;
+  }
+  .project-actions { display: flex; gap: 12px; align-items: center; }
+  .btn-open {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 12px 24px;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    text-decoration: none;
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.25s;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .btn-open:hover { background: var(--accent); color: var(--bg); }
+  .btn-open svg { width: 12px; height: 12px; }
+
+  /* Browser frame */
+  .browser-wrap {
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    overflow: hidden;
+    padding: 24px 60px 28px;
+    background: var(--bg);
+    align-items: center;
+  }
+  .browser-container {
+    width: 100%;
+    max-width: 1100px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.5);
+  }
+  .browser-chrome {
+    background: #1a1f2e;
+    border-bottom: 1px solid var(--border);
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-shrink: 0;
+  }
+  .browser-dots {
+    display: flex; gap: 6px;
+  }
+  .dot {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    cursor: default;
+    transition: opacity 0.2s;
+  }
+  .dot:hover { opacity: 0.7; }
+  .dot.red { background: #ff5f57; }
+  .dot.yellow { background: #febc2e; }
+  .dot.green { background: #28c840; }
+  .browser-bar {
+    flex: 1;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 6px 14px;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .browser-bar-lock { color: var(--accent); font-size: 10px; }
+  .browser-iframe {
+    flex: 1;
+    width: 100%;
+    border: none;
+    background: var(--surface2);
+    display: block;
+  }
+  .iframe-placeholder {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 20px;
+    background: var(--surface2);
+    color: var(--muted);
+  }
+  .iframe-placeholder svg { opacity: 0.3; }
+  .iframe-placeholder p { font-family: 'Space Mono', monospace; font-size: 12px; opacity: 0.5; letter-spacing: 0.1em; }
+
+  /* Accent decorations per project */
+  #project1 { background: var(--bg); }
+  #project1 .project-title { color: var(--accent); }
+  #project2 { background: #0a0814; }
+  #project2 .project-title { color: var(--accent2); }
+  #project2 .project-number, #project2 .btn-open { color: var(--accent2); border-color: var(--accent2); }
+  #project2 .btn-open:hover { background: var(--accent2); }
+  #project2 .dot.green { background: var(--accent2); }
+  #project2 .browser-bar-lock { color: var(--accent2); }
+  #project3 { background: #100a08; }
+  #project3 .project-title { color: var(--accent3); }
+  #project3 .project-number, #project3 .btn-open { color: var(--accent3); border-color: var(--accent3); }
+  #project3 .btn-open:hover { background: var(--accent3); color: #fff; }
+  #project3 .dot.green { background: var(--accent3); }
+  #project3 .browser-bar-lock { color: var(--accent3); }
+
+  /* Noise overlay */
+  body::after {
+    content: '';
+    position: fixed; inset: 0; z-index: 200;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.025;
+  }
+
+  /* Scanline */
+  .scanline {
+    position: fixed; inset: 0; z-index: 199; pointer-events: none;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.15) 2px,
+      rgba(0,0,0,0.15) 4px
+    );
+    opacity: 0.4;
+  }
+
+  /* Scroll indicator */
+  .scroll-hint {
+    position: absolute;
+    bottom: 24px; left: 50%;
+    transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    opacity: 0.4;
+    animation: fadeUpDown 2s ease-in-out infinite;
+    z-index: 10;
+  }
+  @keyframes fadeUpDown {
+    0%, 100% { transform: translateX(-50%) translateY(0); opacity: 0.4; }
+    50% { transform: translateX(-50%) translateY(6px); opacity: 0.2; }
+  }
+  .scroll-hint svg { width: 14px; height: 14px; }
+
+  @media (max-width: 900px) {
+    #about { grid-template-columns: 1fr; }
+    .about-photo-side { min-height: 50vh; }
+    nav { padding: 0 24px; }
+    .nav-links { gap: 24px; }
+    .about-info-side { padding: 48px 32px; }
+    .project-header { padding: 24px 28px 20px; flex-direction: column; align-items: flex-start; gap: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<div class="grid-bg"></div>
+<div class="scanline"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#about" class="nav-logo">UL<span>/dev</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#project1">Project 1</a></li>
+    <li><a href="#project2">Project 2</a></li>
+    <li><a href="#project3">Project 3</a></li>
+  </ul>
+</nav>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-photo-side">
+    <div class="photo-frame">
+      <div class="photo-inner">
+        <!-- Professional avatar SVG illustration -->
+        <img src="https://drive.google.com/thumbnail?id=1ARr9XUVkZ7_9Yiu42LSxYwiqum4Yilja&sz=w600" alt="林宥辰" style="width:100%;height:100%;object-fit:cover;object-position:center top;" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+        <div style="display:none;width:100%;height:100%;align-items:center;justify-content:center;flex-direction:column;gap:12px;color:var(--muted);">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          <span style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.1em;opacity:0.5;">林宥辰</span>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-hint">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+      SCROLL
+    </div>
+  </div>
+
+  <div class="about-info-side">
+    <div class="eyebrow">Portfolio 2026</div>
+    <h1 class="about-name">Uxin<br><span class="highlight">Lin</span></h1>
+    <p class="about-bio">
+      您好，我的名字是林宥辰，國立成功大學心理學系畢業，曾任職台灣人壽行政人員（派遣人員）半年，目前為經濟部AI新秀計畫學員。
+    </p>
+    <div class="social-row" style="display:none;">
+      <!-- GitHub -->
+      <a href="#" class="social-btn" title="GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <!-- LinkedIn -->
+      <a href="#" class="social-btn" title="LinkedIn">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+      </a>
+      <!-- Twitter/X -->
+      <a href="#" class="social-btn" title="Twitter">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.73-8.835L1.254 2.25H8.08l4.259 5.631 5.905-5.631zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+      </a>
+      <!-- Email -->
+      <a href="/cdn-cgi/l/email-protection#3d5c5158457d58455c504d5158135e5250" class="social-btn" title="Email">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      </a>
+      <!-- Dribbble -->
+      <a href="#" class="social-btn" title="Dribbble">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 24C5.385 24 0 18.615 0 12S5.385 0 12 0s12 5.385 12 12-5.385 12-12 12zm10.12-10.358c-.35-.11-3.17-.953-6.384-.438 1.34 3.684 1.887 6.684 1.992 7.308 2.3-1.555 3.936-4.02 4.395-6.87zm-6.115 7.808c-.153-.9-.75-4.032-2.19-7.77l-.066.02c-5.79 2.015-7.86 6.025-8.048 6.408.182.14.36.277.55.402 1.908 1.277 4.222 1.996 6.71 1.996 1.01 0 1.99-.124 2.934-.36zm-9.822-2.682c.232-.396 3.046-5.057 8.438-6.73.138-.045.28-.088.42-.127-.27-.615-.56-1.228-.867-1.828C9.192 13.333 4.35 13.2 3.96 13.186c-.003.12-.01.24-.01.36 0 2.43.87 4.66 2.307 6.408zm-2.143-9.33c.4.01 4.527.135 8.363-1.105-1.498-2.664-3.115-4.916-3.36-5.246-2.43 1.145-4.235 3.32-5.003 5.95zM12 2.065c-.238 0-.473.01-.707.027.258.347 1.908 2.61 3.39 5.332 3.42-1.28 4.868-3.22 5.04-3.467C18.13 2.944 15.194 2.065 12 2.065z"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECT 1 -->
+<section id="project1" class="project-section">
+  <div class="project-header">
+    <div class="project-meta">
+      <span class="project-number">// 01 — FEATURED PROJECT</span>
+      <h2 class="project-title">Taiwan Pension Simulator</h2>
+      <p class="project-desc">結合了財務工程分析與蒙地卡羅演算法，針對不同職業身分進行精準的退休財務壓力測試。幫助台灣使用者透過科學數據掌握退休安全感的決策工具。</p>
+    </div>
+    <div class="project-actions">
+      <a href="https://subtle-pothos-54c4d6.netlify.app/" target="_blank" class="btn-open">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        Open in New Tab
+      </a>
+    </div>
+  </div>
+  <div class="browser-wrap">
+    <div class="browser-container">
+    <div class="browser-chrome">
+      <div class="browser-dots">
+        <div class="dot red"></div>
+        <div class="dot yellow"></div>
+        <div class="dot green"></div>
+      </div>
+      <div class="browser-bar">
+        <span class="browser-bar-lock">🔒</span>
+        <span>subtle-pothos-54c4d6.netlify.app</span>
+      </div>
+    </div>
+    <iframe
+      class="browser-iframe"
+      src="https://subtle-pothos-54c4d6.netlify.app/"
+      title="Taiwan Pension Simulator"
+      loading="lazy"
+      referrerpolicy="no-referrer"
+      allow="fullscreen"
+      sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-top-navigation"
+    ></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECT 2 -->
+<section id="project2" class="project-section">
+  <div class="project-header">
+    <div class="project-meta">
+      <span class="project-number">// 02 — WEB APPLICATION</span>
+      <h2 class="project-title">Investment Personality Measurement System</h2>
+      <p class="project-desc">結合實證學術模型與 Gemini AI 技術，從理智度、心理韌性及投機傾向三大維度深度解析您的投資性格。提供精準風險評級、個人化資產配置建議與 AI 專家報告。</p>
+    </div>
+    <div class="project-actions">
+      <a href="https://investmentpersonality.netlify.app/" target="_blank" class="btn-open">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        Open in New Tab
+      </a>
+    </div>
+  </div>
+  <div class="browser-wrap">
+    <div class="browser-container">
+    <div class="browser-chrome">
+      <div class="browser-dots">
+        <div class="dot red"></div>
+        <div class="dot yellow"></div>
+        <div class="dot green"></div>
+      </div>
+      <div class="browser-bar">
+        <span class="browser-bar-lock">🔒</span>
+        <span>investmentpersonality.netlify.app</span>
+      </div>
+    </div>
+    <iframe
+      class="browser-iframe"
+      src="https://investmentpersonality.netlify.app/"
+      title="Investment Personality Measurement System"
+      loading="lazy"
+      referrerpolicy="no-referrer"
+      allow="fullscreen"
+      sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-top-navigation"
+    ></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECT 3 -->
+<section id="project3" class="project-section">
+  <div class="project-header">
+    <div class="project-meta">
+      <span class="project-number">// 03 — DEVELOPER TOOL</span>
+      <h2 class="project-title">Bias Hunter「DOSE - 偏差獵人」</h2>
+      <p class="project-desc">基於動態優化順序實驗（DOSE）技術的科學工具，透過風險決策題目精準分析使用者的風險偏好與心理偏差。結合交易記錄分析與 AI 對話功能，協助深度探索自身經濟決策行為。</p>
+    </div>
+    <div class="project-actions">
+      <a href="https://biashunter.netlify.app/" target="_blank" class="btn-open">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        Open in New Tab
+      </a>
+    </div>
+  </div>
+  <div class="browser-wrap">
+    <div class="browser-container">
+    <div class="browser-chrome">
+      <div class="browser-dots">
+        <div class="dot red"></div>
+        <div class="dot yellow"></div>
+        <div class="dot green"></div>
+      </div>
+      <div class="browser-bar">
+        <span class="browser-bar-lock">🔒</span>
+        <span>biashunter.netlify.app</span>
+      </div>
+    </div>
+    <iframe
+      class="browser-iframe"
+      src="https://biashunter.netlify.app/"
+      title="Bias Hunter DOSE"
+      loading="lazy"
+      referrerpolicy="no-referrer"
+      allow="fullscreen"
+      sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-top-navigation"
+    ></iframe>
+    </div>
+  </div>
+</section>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  // Custom cursor disabled
+
+  // Stagger nav link reveals
+  document.querySelectorAll('.nav-links a').forEach((a, i) => {
+    a.style.opacity = 0;
+    a.style.transform = 'translateY(-8px)';
+    a.style.transition = 'opacity 0.4s ease, transform 0.4s ease, color 0.2s';
+    setTimeout(() => {
+      a.style.opacity = '';
+      a.style.transform = '';
+    }, 200 + i * 80);
+  });
+
+  // Intersection-based reveal for about section
+  const about = document.querySelector('.about-info-side');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const children = e.target.querySelectorAll('.eyebrow, .about-name, .about-role, .about-bio, .skills-grid, .social-row');
+        children.forEach((el, i) => {
+          el.style.opacity = '0';
+          el.style.transform = 'translateY(24px)';
+          el.style.transition = `opacity 0.6s ease ${i * 0.1}s, transform 0.6s ease ${i * 0.1}s`;
+          setTimeout(() => {
+            el.style.opacity = '';
+            el.style.transform = '';
+          }, 50);
+        });
+        obs.disconnect();
+      }
+    });
+  }, { threshold: 0.2 });
+  obs.observe(about);
+
+  // Active nav link on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) current = s.id;
+    });
+    navLinks.forEach(a => {
